@@ -2,128 +2,79 @@
 
 import prisma from "@/lib/prisma";
 
-// ------------------------- PLANTAS -------------------------
+// ------------------------- CONDUCTORES -------------------------
 
-export async function obtenerPlantas() {
+export async function obtenerConductores() {
   try {
     // await new Promise((resolve) => setTimeout(resolve, 1000))
-    const plantas = await prisma.planta.findMany({
+    const conductores = await prisma.conductor.findMany({
       include: {
-        pacientes: {
+        viajes: {
           select: {
             id: true,
-            nombre: true,
+            origen: true,
+            destino: true,
+            fecha_y_hora: true
           },
         },
         //TAMBIÉN PODEMOS HACER ESTO PARA TRAERNOS TODA LA INFORMACIÓN DE PACIENTES
         //pacientes: true
       },
     });
-    return plantas;
+    return conductores;
   } catch (error) {
     console.log(error);
   }
 }
 
-export async function obtenerPlanta(id) {
+export async function obtenerConductor(id) {
   try {
     // await new Promise((resolve) => setTimeout(resolve, 1000))
-    const planta = await prisma.planta.findUnique({
+    const conductor = await prisma.conductor.findUnique({
       where: {
         id: Number(id),
       },
       include: {
-        pacientes: true,
+        viajes: true,
       },
     });
-    return planta;
+    return conductor;
   } catch (error) {
     console.log(error);
   }
 }
 
-export async function obtenerPlantasIdNombre() {
+export async function obtenerConductoresIdNombre() {
   try {
-    const plantas = await prisma.planta.findMany({
+    const conductores = await prisma.conductor.findMany({
       select: {
         id: true,
         nombre: true,
       },
     });
-    return plantas;
+    return conductores;
   } catch (error) {
     console.log(error);
   }
 }
 
-// ------------------------- PACIENTES -------------------------
+// ------------------------- VIAJES -------------------------
 
-export async function obtenerPacientes() {
+export async function obtenerViajes() {
   try {
-    const pacientes = await prisma.paciente.findMany({
+    const viajes = await prisma.viaje.findMany({
       select: {
         id: true,
-        nombre: true,
-        fecha_nacimiento: true,
-        planta: {
+        origen: true,
+        destino: true,
+        fecha_y_hora: true,
+        conductor: {
           select: {
             id: true,
             nombre: true,
           },
         },
-        medicinas: {
-          select: {
-            id: true,
-            nombre: true,
-          },
-        },
-      },
-    });
-    console.log(pacientes);
-    return pacientes;
-  } catch (error) {
-    console.log(error);
-  }
-}
-
-export async function obtenerPaciente(id) {
-  try {
-    const paciente = await prisma.paciente.findUnique({
-      where: {
-        id: Number(id),
-      },
-      include: {
-        planta: true,
-        medicinas: true,
-      },
-    });
-    return paciente;
-  } catch (error) {
-    console.log(error);
-  }
-}
-
-export async function obtenerPacientesIdNombre() {
-  try {
-    const pacientes = await prisma.paciente.findMany({
-      select: {
-        id: true,
-        nombre: true,
-      },
-    });
-    return pacientes;
-  } catch (error) {
-    console.log(error);
-  }
-}
-
-// ------------------------- MEDICINAS -------------------------
-
-export async function obtenerMedicinas() {
-  try {
-    const medicinas = await prisma.medicina.findMany({
-      include: {
-        pacientes: {
+        pasajeros: {
           select: {
             id: true,
             nombre: true,
@@ -131,37 +82,91 @@ export async function obtenerMedicinas() {
         },
       },
     });
-    return medicinas;
+    console.log(viajes);
+    return viajes;
   } catch (error) {
     console.log(error);
   }
 }
 
-export async function obtenerMedicina(id) {
+export async function obtenerViaje(id) {
   try {
-    const medicinas = await prisma.medicina.findUnique({
+    const viaje = await prisma.viaje.findUnique({
       where: {
         id: Number(id),
       },
       include: {
-        pacientes: true,
+        conductor: true,
+        pasajeros: true,
       },
     });
-    return medicinas;
+    return viaje;
   } catch (error) {
     console.log(error);
   }
 }
 
-export async function obtenerMedicinasIdNombre() {
+export async function obtenerViajesIdNombre() {
   try {
-    const medicinas = await prisma.medicina.findMany({
+    const viajes = await prisma.viaje.findMany({
       select: {
         id: true,
         nombre: true,
       },
     });
-    return medicinas;
+    return viajes;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+// ------------------------- PASAJEROS -------------------------
+
+export async function obtenerPasajeros() {
+  try {
+    const pasajeros = await prisma.pasajero.findMany({
+      include: {
+        viajes: {
+          select: {
+            id: true,
+            origen: true,
+            destino: true,
+            fecha_y_hora: true
+          },
+        },
+      },
+    });
+    return pasajeros;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function obtenerPasajero(id) {
+  try {
+    const pasajeros = await prisma.pasajero.findUnique({
+      where: {
+        id: Number(id),
+      },
+      include: {
+        viajes: true,
+      },
+    });
+    return pasajeros;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function obtenerpasajerosIdNombre() {
+  try {
+    const pasajeros = await prisma.pasajero.findMany({
+      select: {
+        id: true,
+        nombre: true,
+      },
+    });
+    return pasajeros;
   } catch (error) {
     console.log(error);
   }
