@@ -94,10 +94,10 @@ export default function Lista({ promesaConductores }) {
 function Item({ conductor }) {
   return (
     <div className="p-4 rounded-lg bg-blue-200 dark:bg-blue-950 dark:text-white border border-transparent dark:border-blue-900">
-      {/* <Link href={`/conductores/${conductor.id}`}> */}
+      <Link href={`/conductores/${conductor.id}`}>
         <p>Nombre del conductor: {conductor.nombre} </p>
         <p>Telefono del conductor: {conductor.telefono}</p>
-      {/* </Link> */}
+      </Link>
       {/* <div className="flex gap-2 justify-end">
         <Modal
           openElement={

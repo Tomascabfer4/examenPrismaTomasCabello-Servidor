@@ -57,7 +57,7 @@ export default function Lista({
 function Item({ viaje, conductoresIdNombre, pasajerosIdNombre }) {
   return (
     <div className="p-4 rounded-lg bg-blue-200 dark:bg-blue-950 dark:text-white border border-transparent dark:border-blue-900 shadow-md">
-      {/* <Link href={`/viajes/${viaje.id}`}> */}
+      <Link href={`/viajes/${viaje.id}`}>
         <p>Fecha y Hora: {viaje.fecha_y_hora.toLocaleDateString()}</p>
         <p>Origen: {viaje.origen} </p>
         <p>Destino: {viaje.destino} </p>
@@ -66,7 +66,7 @@ function Item({ viaje, conductoresIdNombre, pasajerosIdNombre }) {
           Conductor:{" "}
           {viaje.conductor ? viaje.conductor.nombre : "Sin conductor"}
         </p>
-      {/* </Link> */}
+      </Link>
       {/* <div className="flex gap-2 justify-end">
         <Modal
           openElement={

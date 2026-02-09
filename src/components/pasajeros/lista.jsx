@@ -41,10 +41,10 @@ export default function Lista({ promesaPasajeros }) {
 function Item({ pasajero }) {
   return (
     <div className="p-4 rounded-lg bg-blue-200 dark:bg-blue-950 dark:text-white border border-transparent dark:border-blue-900 shadow-md">
-      {/* <Link href={`/pasajeros/${pasajero.id}`}> */}
+      <Link href={`/pasajeros/${pasajero.id}`}>
         <p>Nombre: {pasajero.nombre} </p>
         <p>Bonobus: {pasajero.bonobus ? "✅ Sí" : "❌ No"}</p>
-      {/* </Link> */}
+      </Link>
       {/* <div className="flex gap-2 justify-end">
         <Modal
           openElement={
