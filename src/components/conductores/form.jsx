@@ -4,7 +4,7 @@ import { toast } from "sonner";
 
 export default function Form({
   action,
-  planta,
+  conductor,
   disabled = false,
   textSubmit = "Enviar",
 }) {
@@ -27,20 +27,20 @@ export default function Form({
       action={faction}
       className="flex flex-col gap-2 border p-4 border-blue-400 dark:border-blue-600 rounded-md"
     >
-      <input type="hidden" name="id" value={planta?.id} />
+      <input type="hidden" name="id" value={conductor?.id} />
       <input
         type="text"
         name="nombre"
         placeholder="Nombre"
-        defaultValue={planta?.nombre}
+        defaultValue={conductor?.nombre}
         disabled={disabled}
         className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
       />
       <input
         type="text"
-        name="jefe_planta"
-        placeholder="Jefe de Planta"
-        defaultValue={planta?.jefe_planta}
+        name="telefono"
+        placeholder="Telefono"
+        defaultValue={conductor?.telefono}
         disabled={disabled}
         className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
       />

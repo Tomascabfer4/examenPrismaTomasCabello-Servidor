@@ -5,9 +5,9 @@ import { toast } from "sonner";
 
 export default function Form({
   action,
-  paciente,
-  plantasIdNombre,
-  medicinasIdNombre,
+  viaje,
+  conductoresIdNombre,
+  pasajerosIdNombre,
   disabled = false,
   textSubmit = "Enviar",
 }) {
@@ -30,45 +30,62 @@ export default function Form({
       action={faction}
       className="flex flex-col gap-2 border p-4 border-blue-400 dark:border-blue-600 rounded-md"
     >
-      <input type="hidden" name="id" value={paciente?.id} />
-      <input
-        type="text"
-        name="nombre"
-        placeholder="Nombre"
-        defaultValue={paciente?.nombre}
-        disabled={disabled}
-        className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
-      />
+      <input type="hidden" name="id" value={viaje?.id} />
+
       <input
         type="date"
-        name="fecha_nacimiento"
-        placeholder="Fecha de nacimiento"
+        name="fecha_y_hora"
+        placeholder="Fecha y hora"
         defaultValue={
-          paciente?.fecha_nacimiento?.toISOString().split("T")[0] ||
+          viaje?.fecha_y_hora?.toISOString().split("T")[0] ||
           "2000-01-01"
         }
         disabled={disabled}
         className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
       />
 
+      <input
+        type="text"
+        name="origen"
+        placeholder="Origen"
+        defaultValue={viaje?.origen}
+        disabled={disabled}
+        className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
+      />
+      <input
+        type="text"
+        name="destino"
+        placeholder="Destino"
+        defaultValue={viaje?.destino}
+        disabled={disabled}
+        className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
+      />
+      <input
+        type="number"
+        name="precio_billete"
+        placeholder="Precio del Billete"
+        defaultValue={viaje?.precio_billete}
+        disabled={disabled}
+        className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
+      />
       {/* Select */}
       {disabled ? (
-        <p>Grupo: {paciente?.planta?.nombre}</p>
+        <p>Conductor: {viaje?.conductor?.nombre}</p>
       ) : (
         <details>
-          <summary>Planta ({paciente?.planta?.nombre})</summary>
+          <summary>Conductor ({viaje?.conductor?.nombre})</summary>
           <select
             className="w-full p-2 border border-blue-400 rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
-            name="plantaId"
-            key={paciente?.plantaId}
-            defaultValue={paciente?.plantaId}
+            name="conductorId"
+            key={viaje?.conductorId}
+            defaultValue={viaje?.conductorId}
             size={4}
             disabled={disabled}
           >
-            <option value="">Seleccionar planta</option>
-            {plantasIdNombre.map((planta) => (
-              <option value={planta.id} key={planta.id}>
-                {planta.nombre}
+            <option value="">Seleccionar conductor</option>
+            {conductoresIdNombre.map((conductor) => (
+              <option value={conductor.id} key={conductor.id}>
+                {conductor.nombre}
               </option>
             ))}
           </select>
@@ -92,25 +109,25 @@ export default function Form({
 
       {/* Checkbox */}
       {disabled ? (
-        <p>Medicinas: {paciente?.medicinas?.map((a) => a.nombre).join(", ")}</p>
+        <p>Pasajeros: {viaje?.pasajeros?.map((a) => a.nombre).join(", ")}</p>
       ) : (
         <details>
           <summary>
-            Medicinas ({paciente?.medicinas?.map((a) => a.nombre).join(", ")})
+            Pasajeros ({viaje?.pasajeros?.map((a) => a.nombre).join(", ")})
           </summary>
 
-          {medicinasIdNombre?.map((medicina) => (
-            <label key={medicina.id} className="block">
+          {pasajerosIdNombre?.map((pasajero) => (
+            <label key={pasajero.id} className="block">
               <input
                 type="checkbox"
-                name={medicina.id}
-                value={medicina.id}
-                defaultChecked={paciente?.medicinas?.some(
-                  (a) => a.id == medicina.id,
+                name={pasajero.id}
+                value={pasajero.id}
+                defaultChecked={viaje?.pasajeros?.some(
+                  (a) => a.id == pasajero.id,
                 )}
               />
 
-              {medicina.nombre}
+              {pasajero.nombre}
             </label>
           ))}
         </details>

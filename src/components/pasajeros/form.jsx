@@ -4,7 +4,7 @@ import { toast } from "sonner";
 
 export default function Form({
   action,
-  medicina,
+  pasajero,
   disabled = false,
   textSubmit = "Enviar",
 }) {
@@ -27,20 +27,20 @@ export default function Form({
       action={faction}
       className="flex flex-col gap-2 border p-4 border-blue-400 dark:border-blue-600 rounded-md"
     >
-      <input type="hidden" name="id" value={medicina?.id} />
+      <input type="hidden" name="id" value={pasajero?.id} />
       <input
         type="text"
         name="nombre"
         placeholder="Nombre"
-        defaultValue={medicina?.nombre}
+        defaultValue={pasajero?.nombre}
         disabled={disabled}
         className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
       />
       <input
-        type="text"
-        name="via"
-        placeholder="Via"
-        defaultValue={medicina?.via}
+        type="checkbox"
+        name="bonobus"
+        placeholder="Bonobus"
+        defaultChecked={pasajero?.bonobus}
         disabled={disabled}
         className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
       />
