@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { use } from "react";
-// import Modal from "@/components/modal";
-// import Form from "@/components/viajes/form";
-// import {
-//   eliminarPaciente,
-//   insertarPaciente,
-//   modificarPaciente,
-// } from "@/lib/actions";
+import Modal from "@/components/modal";
+import Form from "@/components/viajes/form";
+import {
+  eliminarViaje,
+  insertarViaje,
+  modificarViaje,
+} from "@/lib/actions";
 import { FilePenLineIcon, PlusIcon, TrashIcon } from "lucide-react";
 
 export default function Lista({
@@ -21,7 +21,8 @@ export default function Lista({
 
   return (
     <div className="flex flex-col gap-4">
-      {/* <div className="flex justify-end items-center gap-4 pb-4">
+      {" "}
+      <div className="flex justify-end items-center gap-4 pb-4">
         <Modal
           openElement={
             <PlusIcon
@@ -30,16 +31,15 @@ export default function Lista({
             />
           }
         >
-          <h2 className="text-2xl font-bold">INSERTAR PACIENTE</h2>
+          <h2 className="text-2xl font-bold">INSERTAR VIAJE</h2>
           <Form
-            action={insertarPaciente}
-            plantasIdNombre={plantasIdNombre}
-            medicinasIdNombre={medicinasIdNombre}
+            action={insertarViaje}
+            conductoresIdNombre={conductoresIdNombre}
+            pasajerosIdNombre={pasajerosIdNombre}
             textSubmit="Insertar"
           />
         </Modal>
-      </div> */}
-
+      </div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-10">
         {viajes.map((viaje) => (
           <Item
@@ -67,7 +67,7 @@ function Item({ viaje, conductoresIdNombre, pasajerosIdNombre }) {
           {viaje.conductor ? viaje.conductor.nombre : "Sin conductor"}
         </p>
       </Link>
-      {/* <div className="flex gap-2 justify-end">
+       <div className="flex gap-2 justify-end">
         <Modal
           openElement={
             <FilePenLineIcon
@@ -77,12 +77,12 @@ function Item({ viaje, conductoresIdNombre, pasajerosIdNombre }) {
           }
         >
           {" "}
-          <h2 className="text-2xl font-bold">ACTUALIZAR PLANTA</h2>
+          <h2 className="text-2xl font-bold">ACTUALIZAR VIAJE</h2>
           <Form
-            action={modificarPaciente}
-            paciente={paciente}
-            plantasIdNombre={plantasIdNombre}
-            medicinasIdNombre={medicinasIdNombre}
+            action={modificarViaje}
+            viaje={viaje}
+            conductoresIdNombre={conductoresIdNombre}
+            pasajerosIdNombre={pasajerosIdNombre}
             textSubmit="Actualizar"
           />
         </Modal>
@@ -95,17 +95,17 @@ function Item({ viaje, conductoresIdNombre, pasajerosIdNombre }) {
             />
           }
         >
-          <h2 className="text-2xl font-bold">ELIMINAR PLANTA</h2>
+          <h2 className="text-2xl font-bold">ELIMINAR VIAJE</h2>
           <Form
-            action={eliminarPaciente}
-            paciente={paciente}
-            plantasIdNombre={plantasIdNombre}
-            medicinasIdNombre={medicinasIdNombre}
+            action={eliminarViaje}
+            viaje={viaje}
+            conductoresIdNombre={conductoresIdNombre}
+            pasajerosIdNombre={pasajerosIdNombre}
             disabled={true}
             textSubmit="Eliminar"
           />
         </Modal>
-      </div> */}
+      </div> 
     </div>
   );
 }

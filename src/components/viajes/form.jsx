@@ -62,6 +62,7 @@ export default function Form({
       />
       <input
         type="number"
+        step="0.01"
         name="precio_billete"
         placeholder="Precio del Billete"
         defaultValue={viaje?.precio_billete}

@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { use } from "react";
-// import Modal from "@/components/modal";
-// import Form from "@/components/pasajeros/form";
-// import {
-//   eliminarMedicina,
-//   insertarMedicina,
-//   modificarMedicina,
-// } from "@/lib/actions";
+import Modal from "@/components/modal";
+import Form from "@/components/pasajeros/form";
+import {
+  eliminarPasajero,
+  insertarPasajero,
+  modificarPasajero,
+ } from "@/lib/actions";
 import { FilePenLineIcon, PlusIcon, TrashIcon } from "lucide-react";
 
 export default function Lista({ promesaPasajeros }) {
@@ -15,7 +15,7 @@ export default function Lista({ promesaPasajeros }) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* <div className="flex justify-end items-center gap-4 pb-4">
+       <div className="flex justify-end items-center gap-4 pb-4">
         <Modal
           openElement={
             <PlusIcon
@@ -24,10 +24,10 @@ export default function Lista({ promesaPasajeros }) {
             />
           }
         >
-          <h2 className="text-2xl font-bold">INSERTAR MEDICINA</h2>
-          <Form action={insertarMedicina} textSubmit="Insertar" />
+          <h2 className="text-2xl font-bold">INSERTAR PASAJERO</h2>
+          <Form action={insertarPasajero} textSubmit="Insertar" />
         </Modal>
-      </div> */}
+      </div> 
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-10">
         {pasajeros.map((pasajero) => (
@@ -45,7 +45,7 @@ function Item({ pasajero }) {
         <p>Nombre: {pasajero.nombre} </p>
         <p>Bonobus: {pasajero.bonobus ? "✅ Sí" : "❌ No"}</p>
       </Link>
-      {/* <div className="flex gap-2 justify-end">
+       <div className="flex gap-2 justify-end">
         <Modal
           openElement={
             <FilePenLineIcon
@@ -55,10 +55,10 @@ function Item({ pasajero }) {
           }
         >
           {" "}
-          <h2 className="text-2xl font-bold">ACTUALIZAR MEDICINA</h2>
+          <h2 className="text-2xl font-bold">ACTUALIZAR PASAJERO</h2>
           <Form
-            action={modificarMedicina}
-            medicina={medicina}
+            action={modificarPasajero}
+            pasajero={pasajero}
             textSubmit="Actualizar"
           />
         </Modal>
@@ -71,15 +71,15 @@ function Item({ pasajero }) {
             />
           }
         >
-          <h2 className="text-2xl font-bold">ELIMINAR MEDICINA</h2>
+          <h2 className="text-2xl font-bold">ELIMINAR PASAJERO</h2>
           <Form
-            action={eliminarMedicina}
-            medicina={medicina}
+            action={eliminarPasajero}
+            pasajero={pasajero}
             disabled={true}
             textSubmit="Eliminar"
           />
         </Modal>
-      </div> */}
+      </div> 
     </div>
   );
 }

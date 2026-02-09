@@ -2,9 +2,9 @@
 import { FilePenLineIcon, PlusIcon, TrashIcon } from "lucide-react";
 import Link from "next/link";
 import { use, useState } from "react";
-// import Modal from "@/components/modal";
-// import Form from "@/components/conductores/form";
-// import { eliminarPlanta, insertarPlanta, modificarPlanta } from "@/lib/actions";
+import Modal from "@/components/modal";
+import Form from "@/components/conductores/form";
+import { eliminarConductor, insertarConductor, modificarConductor } from "@/lib/actions";
 
 export default function Lista({ promesaConductores }) {
   const dataConductores = use(promesaConductores);
@@ -13,25 +13,25 @@ export default function Lista({ promesaConductores }) {
   const [buscar, setBuscar] = useState("");
 
   let conductores = dataConductores;
-  // if (orden === "asc")
-  //   plantas = dataPlantas.toSorted((a, b) =>
-  //     a[propiedad].localeCompare(b[propiedad]),
-  //   );
-  // if (orden === "desc")
-  //   plantas = dataPlantas.toSorted((a, b) =>
-  //     b[propiedad].localeCompare(a[propiedad]),
-  //   );
+  if (orden === "asc")
+    conductores = dataConductores.toSorted((a, b) =>
+      a[propiedad].localeCompare(b[propiedad]),
+    );
+  if (orden === "desc")
+    conductores = dataConductores.toSorted((a, b) =>
+      b[propiedad].localeCompare(a[propiedad]),
+    );
 
-  // if (buscar)
-  //   plantas = plantas.filter(
-  //     (planta) =>
-  //       planta.nombre.toLowerCase().includes(buscar.toLowerCase()) ||
-  //       planta.jefe_planta.toLowerCase().includes(buscar.toLowerCase()),
-  //   );
+  if (buscar)
+    conductores = conductores.filter(
+      (conductor) =>
+        conductor.nombre.toLowerCase().includes(buscar.toLowerCase()) ||
+        conductor.telefono.toLowerCase().includes(buscar.toLowerCase()),
+    );
 
   return (
     <div className="flex flex-col gap-4">
-      {/* <div className="flex flex-wrap gap-2 mb-2">
+      <div className="flex flex-wrap gap-2 mb-2">
         <fieldset className="flex flex-wrap gap-2 mb-2">
           <legend className="font-bold px-2 rounded-md bg-white/50 dark:bg-slate-900/80 dark:text-white">
             Filtrar
@@ -63,12 +63,12 @@ export default function Lista({ promesaConductores }) {
             className="p-2 border rounded-md w-fit dark:bg-slate-800 dark:text-gray-100"
           >
             <option value="nombre">Nombre</option>
-            <option value="jefe_planta">Jefe de Planta</option>
+            <option value="telefono">Telefono</option>
           </select>
         </fieldset>
       </div>
 
-       <div className="flex justify-end items-center gap-4 pb-4">
+      <div className="flex justify-end items-center gap-4 pb-4">
         <Modal
           openElement={
             <PlusIcon
@@ -77,10 +77,10 @@ export default function Lista({ promesaConductores }) {
             />
           }
         >
-          <h2 className="text-2xl font-bold">INSERTAR PLANTA</h2>
-          <Form action={insertarPlanta} textSubmit="Insertar" />
+          <h2 className="text-2xl font-bold">INSERTAR CONDUCTOR</h2>
+          <Form action={insertarConductor} textSubmit="Insertar" />
         </Modal>
-      </div>  */}
+      </div>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-10">
         {conductores.map((conductor) => (
@@ -98,7 +98,7 @@ function Item({ conductor }) {
         <p>Nombre del conductor: {conductor.nombre} </p>
         <p>Telefono del conductor: {conductor.telefono}</p>
       </Link>
-      {/* <div className="flex gap-2 justify-end">
+      <div className="flex gap-2 justify-end">
         <Modal
           openElement={
             <FilePenLineIcon
@@ -108,10 +108,10 @@ function Item({ conductor }) {
           }
         >
           {" "}
-          <h2 className="text-2xl font-bold">ACTUALIZAR PLANTA</h2>
+          <h2 className="text-2xl font-bold">ACTUALIZAR CONDUCTOR</h2>
           <Form
-            action={modificarPlanta}
-            planta={planta}
+            action={modificarConductor}
+            conductor={conductor}
             textSubmit="Actualizar"
           />
         </Modal>
@@ -124,15 +124,15 @@ function Item({ conductor }) {
             />
           }
         >
-          <h2 className="text-2xl font-bold">ELIMINAR PLANTA</h2>
+          <h2 className="text-2xl font-bold">ELIMINAR CONDUCTOR</h2>
           <Form
-            action={eliminarPlanta}
-            planta={planta}
+            action={eliminarConductor}
+            conductor={conductor}
             disabled={true}
             textSubmit="Eliminar"
           />
         </Modal>
-      </div> */}
+      </div>
     </div>
   );
 }
