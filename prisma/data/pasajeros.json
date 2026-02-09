@@ -1,0 +1,6 @@
+[
+  { "id": 1, "nombre": "Carlos Ruiz", "bonobus": true },
+  { "id": 2, "nombre": "Lucía Sanz", "bonobus": false },
+  { "id": 3, "nombre": "Marcos Peña", "bonobus": true },
+  { "id": 4, "nombre": "Sofía Castro", "bonobus": false }
+]

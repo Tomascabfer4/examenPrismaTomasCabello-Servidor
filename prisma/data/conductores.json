@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "nombre": "Manolo García",
+    "telefono": "600111222"
+  },
+  {
+    "id": 2,
+    "nombre": "Elena Martínez",
+    "telefono": "600333444"
+  },
+  {
+    "id": 3,
+    "nombre": "Javier Soler",
+    "telefono": "600555666"
+  }
+]

@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Conductor {
+  id       Int    @id @default(autoincrement())
+  nombre   String
+  telefono String
+
+  // Relación 1:N (Uno a Muchos) - Lado "Uno"
+  // EN RESUMEN UN CONDUCTOR CONTIENE TIENE MUCHOS VIAJES
+  viajes Viaje[]
+}
+
+model Viaje {
+  id               Int      @id @default(autoincrement())
+  fecha_y_hora DateTime
+  origen           String
+  destino          String
+  precio_billete   Float
+
+  // Relación N:M (Muchos a Muchos)
+  // Al poner solo la lista [], Prisma crea una tabla intermedia automática.
+  // EN RESUMEN UN VIAJE TIENE MUCHOS PASAJEROS
+  pasajeros Pasajero[]
+
+  // Relación 1:N (Uno a Muchos) - Lado "Muchos"
+  // EN RESUMEN UN VIAJE PERTENECE A UN CONDUCTOR
+  conductorId Int? // Esta es la Clave Foránea (Foreign Key) real en la BD.
+  conductor   Conductor? @relation(fields: [conductorId], references: [id]) // Configuración del enlace.
+}
+
+model Pasajero {
+  id      Int     @id @default(autoincrement())
+  nombre  String
+  bonobus Boolean @default(false)
+
+  // Relación N:M (Muchos a Muchos)
+  // Cierra la conexión con los viajes.
+  // EN RESUMEN UN MISMO VIAJE LO TOMAN MUCHOS PASAJEROS
+  viajes Viaje[]
+}

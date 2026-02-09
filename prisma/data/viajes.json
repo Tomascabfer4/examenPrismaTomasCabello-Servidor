@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "fecha_y_hora": "2024-05-15T08:30:00Z",
+    "origen": "Madrid",
+    "destino": "Barcelona",
+    "precio_billete": 45.50,
+    "conductorId": 1
+  },
+  {
+    "id": 2,
+    "fecha_y_hora": "2024-05-15T10:00:00Z",
+    "origen": "Valencia",
+    "destino": "Alicante",
+    "precio_billete": 12.00,
+    "conductorId": 2
+  },
+  {
+    "id": 3,
+    "fecha_y_hora": "2024-05-16T15:45:00Z",
+    "origen": "Sevilla",
+    "destino": "Málaga",
+    "precio_billete": 22.30,
+    "conductorId": 1
+  }
+]
