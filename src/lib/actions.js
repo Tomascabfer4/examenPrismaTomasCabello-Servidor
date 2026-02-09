@@ -3,20 +3,20 @@
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 
-// ------------------------------ PLANTAS ------------------------------
+// ------------------------------ CONDUCTORES ------------------------------
 
-export async function insertarPlanta(prevState, formData) {
+export async function insertarConductor(prevState, formData) {
   const nombre = formData.get("nombre");
-  const jefe_planta = formData.get("jefe_planta");
+  const telefono = formData.get("telefono");
 
   try {
-    await prisma.planta.create({
+    await prisma.conductor.create({
       data: {
         nombre,
-        jefe_planta,
+        telefono,
       },
     });
-    revalidatePath("/plantas");
+    revalidatePath("/conductores");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
@@ -25,20 +25,20 @@ export async function insertarPlanta(prevState, formData) {
   }
 }
 
-export async function modificarPlanta(prevState, formData) {
+export async function modificarConductor(prevState, formData) {
   const id = Number(formData.get("id"));
   const nombre = formData.get("nombre");
-  const jefe_planta = formData.get("jefe_planta");
+  const telefono = formData.get("telefono");
 
   try {
-    await prisma.planta.update({
+    await prisma.conductor.update({
       where: { id },
       data: {
         nombre,
-        jefe_planta,
+        telefono,
       },
     });
-    revalidatePath("/plantas");
+    revalidatePath("/conductores");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
@@ -46,14 +46,14 @@ export async function modificarPlanta(prevState, formData) {
   }
 }
 
-export async function eliminarPlanta(prevState, formData) {
+export async function eliminarConductor(prevState, formData) {
   const id = Number(formData.get("id"));
 
   try {
-    await prisma.planta.delete({
+    await prisma.conductor.delete({
       where: { id },
     });
-    revalidatePath("/plantas");
+    revalidatePath("/conductores");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
@@ -61,38 +61,43 @@ export async function eliminarPlanta(prevState, formData) {
   }
 }
 
-// ------------------------------ PACIENTES ------------------------------
+// ------------------------------ VIAJES ------------------------------
 
-export async function insertarPaciente(prevState, formData) {
-  const nombre = formData.get("nombre");
-  const fecha_nacimiento = new Date(formData.get("fecha_nacimiento"));
+export async function insertarViaje(prevState, formData) {
+  const origen = formData.get("origen");
+  const destino = formData.get("destino");
+  const fecha_y_hora = new Date(formData.get("fecha_y_hora"));
+  const precio_billete = Number(formData.get("precio_billete"));
 
-  // PLANTA - PACIENTE (1:N)
-  const plantaId = formData.get("plantaId")
-    ? Number(formData.get("plantaId"))
+
+  // CONDUCTOR - VIAJE (1:N)
+  const conductorId = formData.get("conductorId")
+    ? Number(formData.get("conductorId"))
     : null; // Este valor puede ser nulo
 
-  // PACIENTE - MEDICINAS (N:M)
-  // Array con IDs de todas las medicinas. Formato: [ {id: 1}, {id: 2}, ...]
-  const medicinasIDs = await prisma.medicina.findMany({
+  // VIAJE - PASAJEROS (N:M)
+  // Array con IDs de todas los pasajeros. Formato: [ {id: 1}, {id: 2}, ...]
+  const pasajerosIDs = await prisma.pasajero.findMany({
     select: { id: true },
   });
 
-  const connect = medicinasIDs.filter(
-    (medicina) => formData.get(medicina.id) !== null,
+  const connect = pasajerosIDs.filter(
+    (pasajero) => formData.get(pasajero.id) !== null,
   );
-  const medicinas = { connect };
+  const pasajeros = { connect };
 
   try {
-    await prisma.paciente.create({
+    await prisma.viaje.create({
       data: {
-        nombre,
-        fecha_nacimiento,
-        plantaId,
-        medicinas,
+        origen,
+        destino,
+        fecha_y_hora,
+        precio_billete,
+        conductorId,
+        pasajeros,
       },
     });
-    revalidatePath("/pacientes");
+    revalidatePath("/viajes");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
@@ -100,41 +105,45 @@ export async function insertarPaciente(prevState, formData) {
   }
 }
 
-export async function modificarPaciente(prevState, formData) {
+export async function modificarViaje(prevState, formData) {
   const id = Number(formData.get("id"));
-  const nombre = formData.get("nombre");
-  const fecha_nacimiento = new Date(formData.get("fecha_nacimiento"));
+  const origen = formData.get("origen");
+  const destino = formData.get("destino");
+  const fecha_y_hora = new Date(formData.get("fecha_y_hora"));
+  const precio_billete = Number(formData.get("precio_billete"));
 
-  // PLANTA - PACIENTE (1:N)
-  const plantaId = formData.get("plantaId")
-    ? Number(formData.get("plantaId"))
+  // CONDUCTOR - VIAJE (1:N)
+  const conductorId = formData.get("conductorId")
+    ? Number(formData.get("conductorId"))
     : null; // Este valor puede ser nulo
 
-  // PACIENTE - MEDICINAS  (N:M)
+  // VIAJE - PASAJEROS  (N:M)
   // Array con IDs de todas las m. Formato: [ {id: 1}, {id: 2}, ...]
-  const medicinasIDs = await prisma.medicina.findMany({
+  const pasajerosIDs = await prisma.pasajero.findMany({
     select: { id: true },
   });
 
-  const connect = medicinasIDs.filter(
-    (medicina) => formData.get(medicina.id) !== null,
+  const connect = pasajerosIDs.filter(
+    (pasajero) => formData.get(pasajero.id) !== null,
   );
-  const disconnect = medicinasIDs.filter(
-    (medicina) => formData.get(medicina.id) === null,
+  const disconnect = pasajerosIDs.filter(
+    (pasajero) => formData.get(pasajero.id) === null,
   );
-  const medicinas = { connect, disconnect };
+  const pasajeros = { connect, disconnect };
 
   try {
-    await prisma.paciente.update({
+    await prisma.viaje.update({
       where: { id },
       data: {
-        nombre,
-        fecha_nacimiento,
-        plantaId,
-        medicinas,
+        origen,
+        destino,
+        fecha_y_hora,
+        precio_billete,
+        conductorId,
+        pasajeros,
       },
     });
-    revalidatePath("/pacientes");
+    revalidatePath("/viajes");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
@@ -142,14 +151,14 @@ export async function modificarPaciente(prevState, formData) {
   }
 }
 
-export async function eliminarPaciente(prevState, formData) {
+export async function eliminarViaje(prevState, formData) {
   const id = Number(formData.get("id"));
 
   try {
-    await prisma.paciente.delete({
+    await prisma.viaje.delete({
       where: { id },
     });
-    revalidatePath("/pacientes");
+    revalidatePath("/viajes");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
@@ -157,20 +166,20 @@ export async function eliminarPaciente(prevState, formData) {
   }
 }
 
-// ------------------------------ MEDICINAS ------------------------------
+// ------------------------------ PASAJEROS ------------------------------
 
-export async function insertarMedicina(prevState, formData) {
+export async function insertarPasajero(prevState, formData) {
   const nombre = formData.get("nombre");
-  const via = formData.get("via");
+  const bonobus = formData.get("bonobus") === "on";
 
   try {
-    await prisma.medicina.create({
+    await prisma.pasajero.create({
       data: {
         nombre,
-        via,
+        bonobus,
       },
     });
-    revalidatePath("/medicinas");
+    revalidatePath("/pasajeros");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
@@ -178,20 +187,20 @@ export async function insertarMedicina(prevState, formData) {
   }
 }
 
-export async function modificarMedicina(prevState, formData) {
+export async function modificarPasajero(prevState, formData) {
   const id = Number(formData.get("id"));
   const nombre = formData.get("nombre");
-  const via = formData.get("via");
+  const bonobus = formData.get("bonobus") === "on";
 
   try {
-    await prisma.medicina.update({
+    await prisma.pasajero.update({
       where: { id },
       data: {
         nombre,
-        via,
+        bonobus,
       },
     });
-    revalidatePath("/medicinas");
+    revalidatePath("/pasajeros");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
@@ -199,14 +208,14 @@ export async function modificarMedicina(prevState, formData) {
   }
 }
 
-export async function eliminarMedicina(prevState, formData) {
+export async function eliminarPasajero(prevState, formData) {
   const id = Number(formData.get("id"));
 
   try {
-    await prisma.medicina.delete({
+    await prisma.pasajero.delete({
       where: { id },
     });
-    revalidatePath("/medicinas");
+    revalidatePath("/pasajeros");
     return { success: "Operación realizada con éxito" };
   } catch (error) {
     console.log(error);
