@@ -2,36 +2,36 @@
 import { FilePenLineIcon, PlusIcon, TrashIcon } from "lucide-react";
 import Link from "next/link";
 import { use, useState } from "react";
-import Modal from "@/components/modal";
-import Form from "@/components/plantas/form";
-import { eliminarPlanta, insertarPlanta, modificarPlanta } from "@/lib/actions";
+// import Modal from "@/components/modal";
+// import Form from "@/components/conductores/form";
+// import { eliminarPlanta, insertarPlanta, modificarPlanta } from "@/lib/actions";
 
-export default function Lista({ promesaPlantas }) {
-  const dataPlantas = use(promesaPlantas);
+export default function Lista({ promesaConductores }) {
+  const dataConductores = use(promesaConductores);
   const [propiedad, setPropiedad] = useState("nombre");
   const [orden, setOrden] = useState("");
   const [buscar, setBuscar] = useState("");
 
-  let plantas = dataPlantas;
-  if (orden === "asc")
-    plantas = dataPlantas.toSorted((a, b) =>
-      a[propiedad].localeCompare(b[propiedad]),
-    );
-  if (orden === "desc")
-    plantas = dataPlantas.toSorted((a, b) =>
-      b[propiedad].localeCompare(a[propiedad]),
-    );
+  let conductores = dataConductores;
+  // if (orden === "asc")
+  //   plantas = dataPlantas.toSorted((a, b) =>
+  //     a[propiedad].localeCompare(b[propiedad]),
+  //   );
+  // if (orden === "desc")
+  //   plantas = dataPlantas.toSorted((a, b) =>
+  //     b[propiedad].localeCompare(a[propiedad]),
+  //   );
 
-  if (buscar)
-    plantas = plantas.filter(
-      (planta) =>
-        planta.nombre.toLowerCase().includes(buscar.toLowerCase()) ||
-        planta.jefe_planta.toLowerCase().includes(buscar.toLowerCase()),
-    );
+  // if (buscar)
+  //   plantas = plantas.filter(
+  //     (planta) =>
+  //       planta.nombre.toLowerCase().includes(buscar.toLowerCase()) ||
+  //       planta.jefe_planta.toLowerCase().includes(buscar.toLowerCase()),
+  //   );
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap gap-2 mb-2">
+      {/* <div className="flex flex-wrap gap-2 mb-2">
         <fieldset className="flex flex-wrap gap-2 mb-2">
           <legend className="font-bold px-2 rounded-md bg-white/50 dark:bg-slate-900/80 dark:text-white">
             Filtrar
@@ -68,7 +68,7 @@ export default function Lista({ promesaPlantas }) {
         </fieldset>
       </div>
 
-      <div className="flex justify-end items-center gap-4 pb-4">
+       <div className="flex justify-end items-center gap-4 pb-4">
         <Modal
           openElement={
             <PlusIcon
@@ -80,26 +80,25 @@ export default function Lista({ promesaPlantas }) {
           <h2 className="text-2xl font-bold">INSERTAR PLANTA</h2>
           <Form action={insertarPlanta} textSubmit="Insertar" />
         </Modal>
-      </div>
+      </div>  */}
 
-      {/* <div className='flex flex-wrap gap-10'> */}
       <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-10">
-        {plantas.map((planta) => (
-          <Item planta={planta} key={planta.id} />
+        {conductores.map((conductor) => (
+          <Item conductor={conductor} key={conductor.id} />
         ))}
       </div>
     </div>
   );
 }
 
-function Item({ planta }) {
+function Item({ conductor }) {
   return (
     <div className="p-4 rounded-lg bg-blue-200 dark:bg-blue-950 dark:text-white border border-transparent dark:border-blue-900">
-      <Link href={`/plantas/${planta.id}`}>
-        <p>Nombre de planta: {planta.nombre} </p>
-        <p>Jefe de la Planta: {planta.jefe_planta}</p>
-      </Link>
-      <div className="flex gap-2 justify-end">
+      {/* <Link href={`/conductores/${conductor.id}`}> */}
+        <p>Nombre del conductor: {conductor.nombre} </p>
+        <p>Telefono del conductor: {conductor.telefono}</p>
+      {/* </Link> */}
+      {/* <div className="flex gap-2 justify-end">
         <Modal
           openElement={
             <FilePenLineIcon
@@ -133,7 +132,7 @@ function Item({ planta }) {
             textSubmit="Eliminar"
           />
         </Modal>
-      </div>
+      </div> */}
     </div>
   );
 }

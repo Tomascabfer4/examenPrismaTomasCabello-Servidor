@@ -68,6 +68,7 @@ export async function obtenerViajes() {
         origen: true,
         destino: true,
         fecha_y_hora: true,
+        precio_billete: true,
         conductor: {
           select: {
             id: true,
@@ -158,7 +159,7 @@ export async function obtenerPasajero(id) {
   }
 }
 
-export async function obtenerpasajerosIdNombre() {
+export async function obtenerPasajerosIdNombre() {
   try {
     const pasajeros = await prisma.pasajero.findMany({
       select: {
