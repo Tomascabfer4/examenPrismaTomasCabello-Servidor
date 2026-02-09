@@ -41,7 +41,7 @@ export default function Lista({ promesaConductores }) {
             placeholder="Buscar"
             value={buscar}
             onChange={(e) => setBuscar(e.target.value)}
-            className="p-2 border rounded-md w-fit dark:bg-slate-800 dark:text-gray-100"
+            className="p-2 border border-gray-300 rounded-md w-fit bg-white text-black dark:bg-slate-800 dark:text-gray-100 dark:border-slate-600"
           />
         </fieldset>
         <fieldset className="flex flex-wrap gap-2 mb-2">
@@ -51,8 +51,7 @@ export default function Lista({ promesaConductores }) {
           <select
             value={orden}
             onChange={(e) => setOrden(e.target.value)}
-            className="p-2 border rounded-md w-fit dark:bg-slate-800 dark:text-gray-100"
-          >
+className="p-2 border border-gray-300 rounded-md w-fit bg-white text-black dark:bg-slate-800 dark:text-gray-100 dark:border-slate-600"          >
             <option value="">Orden por defecto</option>
             <option value="asc">Ascendente</option>
             <option value="desc">Descendente</option>
@@ -60,8 +59,7 @@ export default function Lista({ promesaConductores }) {
           <select
             value={propiedad}
             onChange={(e) => setPropiedad(e.target.value)}
-            className="p-2 border rounded-md w-fit dark:bg-slate-800 dark:text-gray-100"
-          >
+className="p-2 border border-gray-300 rounded-md w-fit bg-white text-black dark:bg-slate-800 dark:text-gray-100 dark:border-slate-600"          >
             <option value="nombre">Nombre</option>
             <option value="telefono">Telefono</option>
           </select>
