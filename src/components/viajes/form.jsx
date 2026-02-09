@@ -69,6 +69,7 @@ export default function Form({
         disabled={disabled}
         className="p-2 border rounded-md dark:bg-slate-800 dark:text-white dark:border-slate-600"
       />
+      {/* A PARTIR DE ESTA PARTE ES EJERCICIO 8 PERO DESARROLLADO ANTERIORMENTE EN EL 6 PARA MAYOR RAPIDEZ */}
       {/* Select */}
       {disabled ? (
         <p>Conductor: {viaje?.conductor?.nombre}</p>
@@ -93,22 +94,6 @@ export default function Form({
         </details>
       )}
 
-      {/* Radio */}
-      {/* {disabled
-                ? <p>Grupo: {estudiante?.grupo?.nombre}</p>
-                : <details>
-                    <summary>Grupo ({estudiante?.grupo?.nombre})</summary>
-                    {gruposIdNombre?.map((grupo) => <div key={grupo.id}>
-                        {estudiante?.grupo?.id == grupo.id
-                            ? <input key={`radio-${grupo.id}`} type='radio' name='grupoId' value={grupo.id} defaultChecked />
-                            : <input type='radio' name='grupoId' value={grupo.id} />
-                        }
-                        {grupo.nombre}
-                    </div>)}
-                </details>
-            } */}
-
-      {/* Checkbox */}
       {disabled ? (
         <p>Pasajeros: {viaje?.pasajeros?.map((a) => a.nombre).join(", ")}</p>
       ) : (
@@ -133,7 +118,7 @@ export default function Form({
           ))}
         </details>
       )}
-
+      {/* HASTA AQUI EJERCICIO 8 */}
       <button
         type="submit"
         className="flex justify-center items-center bg-blue-500 text-white p-2 rounded-md hover:cursor-pointer disabled:bg-blue-300 disabled:cursor-not-allowed"
